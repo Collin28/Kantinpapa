@@ -27,7 +27,7 @@
             </div>
 
             <nav class="flex flex-col gap-2 px-4 py-5">
-                <a href="#"
+                <a href="{{ route('admin.dashboard') }}"
                     class="flex items-center gap-3 text-neutral-400 hover:text-neutral-200 font-semibold text-base px-4 py-3.5 rounded-lg transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor" stroke-width="2">
@@ -36,7 +36,7 @@
                     </svg>
                     Dashboard
                 </a>
-                <a href="#"
+                <a href="{{ route('admin.orders.index') }}"
                     class="flex items-center gap-3 text-neutral-400 hover:text-neutral-200 font-semibold text-base px-4 py-3.5 rounded-lg transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor" stroke-width="2">
@@ -45,7 +45,7 @@
                     </svg>
                     Orders
                 </a>
-                <a href="#"
+                <a href="{{ route('admin.menus.index') }}"
                     class="flex items-center gap-3 text-neutral-400 hover:text-neutral-200 font-semibold text-base px-4 py-3.5 rounded-lg transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor" stroke-width="2">
@@ -54,7 +54,7 @@
                     </svg>
                     Menu
                 </a>
-                <a href="#"
+                <a href="{{ route('admin.users.index') }}"
                     class="flex items-center gap-3 bg-red-600 text-white font-semibold text-base px-4 py-3.5 rounded-lg">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor" stroke-width="2">
@@ -66,23 +66,27 @@
             </nav>
 
             <div class="mt-auto flex flex-col gap-1 px-4 py-5 border-t border-neutral-800">
-                                <a href="#"
-                    class="flex items-center gap-3 text-neutral-300 hover:text-white font-semibold text-base px-4 py-3 rounded-lg transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M8.25 9V5.25A2.25 2.25 0 0110.5 3h6a2.25 2.25 0 012.25 2.25v13.5A2.25 2.25 0 0116.5 21h-6a2.25 2.25 0 01-2.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
-                    </svg>
-                    Log out
-                </a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit"
+                        class="w-full flex items-center gap-3 text-neutral-300 hover:text-white font-semibold text-base px-4 py-3 rounded-lg transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M8.25 9V5.25A2.25 2.25 0 0110.5 3h6a2.25 2.25 0 012.25 2.25v13.5A2.25 2.25 0 0116.5 21h-6a2.25 2.25 0 01-2.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
+                        </svg>
+                        Log out
+                    </button>
+                </form>
             </div>
         </aside>
 
 
-                        <main class="flex-1 px-10 py-10">
+        <main class="flex-1 px-10 py-10">
             <h1 class="font-bold text-neutral-950 text-4xl mb-1">Manage Users</h1>
             <p class="text-neutral-500 text-lg mb-6">View and manage all registered KantinPapa users.</p>
-            <div class="border border-neutral-200 rounded-2xl p-6 text-neutral-500">Halaman manajemen user (admin) belum diimplementasikan.</div>
+            <div class="border border-neutral-200 rounded-2xl p-6 text-neutral-500">Halaman manajemen user (admin) belum
+                diimplementasikan.</div>
         </main>
 
     </div>

@@ -28,7 +28,7 @@
 
 
             <nav class="flex flex-col gap-2 px-4 py-5">
-                <a href="#"
+                <a href=""
                     class="flex items-center gap-3 bg-red-600 text-white font-semibold text-base px-4 py-3.5 rounded-lg">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor" stroke-width="2">
@@ -37,7 +37,7 @@
                     </svg>
                     Dashboard
                 </a>
-                <a href="#"
+                <a href="{{ route('admin.orders.index') }}"
                     class="flex items-center gap-3 text-neutral-400 hover:text-neutral-200 font-semibold text-base px-4 py-3.5 rounded-lg transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor" stroke-width="2">
@@ -46,7 +46,7 @@
                     </svg>
                     Orders
                 </a>
-                <a href="#"
+                <a href="{{ route('admin.menus.index') }}"
                     class="flex items-center gap-3 text-neutral-400 hover:text-neutral-200 font-semibold text-base px-4 py-3.5 rounded-lg transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor" stroke-width="2">
@@ -55,7 +55,7 @@
                     </svg>
                     Menu
                 </a>
-                <a href="#"
+                <a href="{{ route('admin.users.index') }}"
                     class="flex items-center gap-3 text-neutral-400 hover:text-neutral-200 font-semibold text-base px-4 py-3.5 rounded-lg transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor" stroke-width="2">
@@ -67,15 +67,18 @@
             </nav>
 
             <div class="mt-auto flex flex-col gap-1 px-4 py-5 border-t border-neutral-800">
-                                <a href="#"
-                    class="flex items-center gap-3 text-neutral-300 hover:text-white font-semibold text-base px-4 py-3 rounded-lg transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M8.25 9V5.25A2.25 2.25 0 0110.5 3h6a2.25 2.25 0 012.25 2.25v13.5A2.25 2.25 0 0116.5 21h-6a2.25 2.25 0 01-2.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
-                    </svg>
-                    Log out
-                </a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit"
+                        class="w-full flex items-center gap-3 text-neutral-300 hover:text-white font-semibold text-base px-4 py-3 rounded-lg transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M8.25 9V5.25A2.25 2.25 0 0110.5 3h6a2.25 2.25 0 012.25 2.25v13.5A2.25 2.25 0 0116.5 21h-6a2.25 2.25 0 01-2.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
+                        </svg>
+                        Log out
+                    </button>
+                </form>
             </div>
         </aside>
 
@@ -129,7 +132,8 @@
                 </div>
 
                 <div class="border border-teal-100 rounded-xl px-6 py-6">
-                    <div class="w-11 h-11 rounded-lg bg-neutral-100 flex items-center justify-center text-xl mb-4">ðŸ½ï¸
+                    <div class="w-11 h-11 rounded-lg bg-neutral-100 flex items-center justify-center text-xl mb-4">
+                        ðŸ½ï¸
                     </div>
                     <div class="font-bold text-neutral-950 text-2xl mb-1">12</div>
                     <div class="text-neutral-700 font-medium text-sm">Menu Items</div>
@@ -144,4 +148,3 @@
 </body>
 
 </html>
-
