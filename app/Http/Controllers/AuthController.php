@@ -2,90 +2,80 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\UserRole;
-use App\Http\Requests\Auth\LoginRequest;
-use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\Str;
-use Illuminate\View\View;
 
 class AuthController extends Controller
 {
-    public function login(): View
+    public function showLogin()
     {
         return view('auth.login');
     }
 
-    public function authenticate(LoginRequest $request): RedirectResponse
+    public function login(Request $request)
     {
-        $throttleKey = Str::transliterate(Str::lower((string) $request->input('email')).'|'.$request->ip());
+        $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required'],
+        ]);
 
-        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
-            $seconds = RateLimiter::availableIn($throttleKey);
-
-            return back()
-                ->withErrors(['email' => "Too many login attempts. Please try again in {$seconds} seconds."])
-                ->onlyInput('email');
+        $user = User::where('email', $credentials['email'])->first();
+        if (!$user) {
+            return redirect()->route('register')
+                ->with('info', 'Akun belum ditemukan, silakan daftar terlebih dahulu.');
         }
 
-        if (! Auth::attempt($request->only('email', 'password'), $request->boolean('remember'))) {
-            RateLimiter::hit($throttleKey, 60);
-
-            return back()
-                ->withErrors(['email' => 'The provided credentials do not match our records.'])
-                ->onlyInput('email');
+        if (($user->status ?? 'active') === 'suspended') {
+            return back()->withErrors([
+                'email' => 'Akun Anda dinonaktifkan. Silakan hubungi admin.',
+            ])->onlyInput('email');
         }
 
-        RateLimiter::clear($throttleKey);
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            $request->session()->regenerate();
 
-        if (! $request->user()->isActive()) {
-            Auth::logout();
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
+            if ((Auth::user()->role ?? 'user') === 'admin') {
+                return redirect()->route('admin.dashboard');
+            }
 
-            return back()
-                ->withErrors(['email' => 'Your account has been suspended.'])
-                ->onlyInput('email');
+            return redirect()->route('user.home');
         }
 
-        $request->session()->regenerate();
-
-        return $request->user()->isAdmin()
-            ? redirect()->intended(route('admin.dashboard'))
-            : redirect()->intended(route('menu.index'));
+        return back()->withErrors([
+            'email' => 'Email atau password salah.',
+        ])->onlyInput('email');
     }
 
-    public function register(): View
+    public function showRegister()
     {
         return view('auth.register');
     }
 
-    public function store(RegisterRequest $request): RedirectResponse
+    public function register(Request $request)
     {
-        $user = User::create([
-            'name' => $request->validated('name'),
-            'email' => $request->validated('email'),
-            'password' => $request->validated('password'),
-            'role' => UserRole::User,
-            'status' => 'active',
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:6', 'confirmed'],
         ]);
 
-        Auth::login($user);
-        $request->session()->regenerate();
+        User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => $validated['password'],
+            'role' => 'user',
+        ]);
 
-        return redirect()->route('menu.index');
+        return redirect()->route('login')->with('success', 'Akun berhasil dibuat. Silakan login.');
     }
 
-    public function logout(Request $request): RedirectResponse
+    public function logout(Request $request)
     {
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('menu.index');
+        return redirect()->route('login');
     }
 }
